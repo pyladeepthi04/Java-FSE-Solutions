@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Handling</title>
+</head>
+<body>
+
+<button onclick="register()">Register</button>
+
+<select id="category">
+    <option>Music</option>
+    <option>Dance</option>
+</select>
+
+<input type="text" id="search" placeholder="Search">
+
+<script>
+    function register(){
+        alert("Registered Successfully");
+    }
+
+    document.getElementById("category")
+    .onchange = function(){
+        console.log(this.value);
+    }
+
+    document.getElementById("search")
+    .addEventListener("keydown", function(e){
+        console.log(e.key);
+    });
+</script>
+
+</body>
+</html>

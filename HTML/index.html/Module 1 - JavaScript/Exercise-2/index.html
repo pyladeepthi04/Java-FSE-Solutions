@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Details</title>
+</head>
+<body>
+
+<h2>Event Information</h2>
+<p id="info"></p>
+
+<script>
+    const eventName = "Music Fest";
+    const eventDate = "15 June 2026";
+    let seats = 50;
+
+    seats++;
+
+    document.getElementById("info").innerHTML =
+        `Event: ${eventName}<br>Date: ${eventDate}<br>Seats: ${seats}`;
+</script>
+
+</body>
+</html>

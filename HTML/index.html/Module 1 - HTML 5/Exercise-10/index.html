@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Debugging Example</title>
+
+<script>
+
+let userName = "Deepthi";
+
+console.log("Application Started");
+
+function checkUser() {
+
+    console.log("User Name:", userName);
+
+    let count = 5;
+
+    console.log("Event Count:", count);
+
+    alert("Check Console for Logs");
+}
+
+</script>
+
+<style>
+
+.box {
+    width:200px;
+    height:100px;
+    background:lightblue;
+    text-align:center;
+    line-height:100px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2>Chrome DevTools Practice</h2>
+
+<div class="box">
+    Inspect Me
+</div>
+
+<br>
+
+<button onclick="checkUser()">
+    Run Script
+</button>
+
+</body>
+</html>

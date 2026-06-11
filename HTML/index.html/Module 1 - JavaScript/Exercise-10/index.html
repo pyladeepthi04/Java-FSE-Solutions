@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ES6 Features</title>
+</head>
+<body>
+
+<script>
+    function createEvent(
+        name="Music Fest",
+        seats=50
+    ){
+        return {name,seats};
+    }
+
+    const event = createEvent();
+
+    const {name,seats} = event;
+
+    console.log(name,seats);
+
+    const events = [
+        event,
+        {name:"Dance Show",seats:20}
+    ];
+
+    const copiedEvents = [...events];
+
+    console.log(copiedEvents);
+</script>
+
+</body>
+</html>

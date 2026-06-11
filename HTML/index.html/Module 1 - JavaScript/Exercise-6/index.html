@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrays</title>
+</head>
+<body>
+
+<script>
+    let events = [];
+
+    events.push({
+        name:"Music Fest",
+        category:"Music"
+    });
+
+    events.push({
+        name:"Workshop on Baking",
+        category:"Workshop"
+    });
+
+    let musicEvents = events.filter(
+        e => e.category === "Music"
+    );
+
+    let cards = events.map(
+        e => `Event Card: ${e.name}`
+    );
+
+    console.log(musicEvents);
+    console.log(cards);
+</script>
+
+</body>
+</html>

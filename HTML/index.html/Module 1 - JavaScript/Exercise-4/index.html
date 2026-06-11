@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Functions</title>
+</head>
+<body>
+
+<script>
+    let events = [];
+
+    function addEvent(name, category){
+        events.push({name, category});
+    }
+
+    function registerUser(name){
+        console.log(name + " Registered");
+    }
+
+    function filterEventsByCategory(category, callback){
+        let result = events.filter(e => e.category === category);
+        callback(result);
+    }
+
+    function registrationTracker(){
+        let count = 0;
+
+        return function(){
+            count++;
+            return count;
+        }
+    }
+
+    const tracker = registrationTracker();
+
+    addEvent("Music Fest","Music");
+    addEvent("Dance Show","Dance");
+
+    console.log(tracker());
+
+    filterEventsByCategory("Music", function(data){
+        console.log(data);
+    });
+</script>
+
+</body>
+</html>

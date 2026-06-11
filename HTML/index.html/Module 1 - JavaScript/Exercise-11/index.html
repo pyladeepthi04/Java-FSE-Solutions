@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+</head>
+<body>
+
+<form id="regForm">
+    Name:
+    <input type="text" name="name"><br><br>
+
+    Email:
+    <input type="email" name="email"><br><br>
+
+    Event:
+    <select name="event">
+        <option>Music Fest</option>
+        <option>Food Fair</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Register</button>
+
+    <p id="error"></p>
+</form>
+
+<script>
+document.getElementById("regForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name =
+        this.elements["name"].value;
+
+    let email =
+        this.elements["email"].value;
+
+    if(name==="" || email===""){
+        document.getElementById("error")
+        .innerHTML = "All fields required";
+        return;
+    }
+
+    alert("Registration Successful");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video Invite</title>
+
+<script>
+
+function videoReady() {
+    document.getElementById("msg").innerHTML =
+        "Video Ready To Play";
+}
+
+window.onbeforeunload = function() {
+    return "You have unsaved changes. Are you sure?";
+};
+
+</script>
+
+</head>
+<body>
+
+<h2>Community Event Promo Video</h2>
+
+<video width="500"
+       controls
+       oncanplay="videoReady()">
+    <source src="promo.mp4" type="video/mp4">
+</video>
+
+<p id="msg"></p>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Feedback</title>
+
+<style>
+body{
+    font-family: Arial;
+    padding:20px;
+}
+img{
+    width:200px;
+    cursor:pointer;
+}
+</style>
+
+<script>
+function validatePhone() {
+    let phone = document.getElementById("phone").value;
+
+    if(phone.length != 10 || isNaN(phone)) {
+        alert("Enter a valid 10-digit phone number");
+    }
+}
+
+function showFee() {
+    let fee = document.getElementById("eventType").value;
+    document.getElementById("fee").innerHTML =
+        "Event Fee: ₹" + fee;
+}
+
+function submitFeedback() {
+    alert("Feedback Submitted Successfully!");
+}
+
+function enlargeImage(img) {
+    img.style.width = "400px";
+}
+
+function countChars() {
+    let count =
+        document.getElementById("feedback").value.length;
+
+    document.getElementById("charCount").innerHTML =
+        "Characters: " + count;
+}
+</script>
+
+</head>
+<body>
+
+<h2>Event Feedback Form</h2>
+
+<label>Phone Number:</label>
+<input type="text" id="phone" onblur="validatePhone()">
+
+<br><br>
+
+<label>Select Event:</label>
+<select id="eventType" onchange="showFee()">
+    <option value="100">Music Event</option>
+    <option value="200">Sports Event</option>
+    <option value="300">Food Festival</option>
+</select>
+
+<p id="fee"></p>
+
+<img src="event.jpg"
+     alt="Event Image"
+     ondblclick="enlargeImage(this)">
+
+<br><br>
+
+<textarea id="feedback"
+          rows="5"
+          cols="40"
+          onkeyup="countChars()"
+          placeholder="Enter feedback">
+</textarea>
+
+<p id="charCount">Characters: 0</p>
+
+<button onclick="submitFeedback()">
+    Submit Feedback
+</button>
+
+</body>
+</html>

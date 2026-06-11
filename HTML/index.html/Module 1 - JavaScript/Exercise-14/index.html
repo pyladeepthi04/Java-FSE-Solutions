@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Example</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<button id="registerBtn">
+    Register
+</button>
+
+<div id="eventCard">
+    Music Fest Event
+</div>
+
+<script>
+$("#registerBtn").click(function(){
+
+    $("#eventCard").fadeOut(1000);
+
+    setTimeout(()=>{
+        $("#eventCard").fadeIn(1000);
+    },1000);
+
+    alert("Registered");
+});
+
+/*
+Benefit of React/Vue:
+They provide reusable components,
+better state management,
+and easier maintenance for large applications.
+*/
+</script>
+
+</body>
+</html>

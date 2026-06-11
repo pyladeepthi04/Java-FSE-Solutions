@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Preferences</title>
+
+<script>
+
+function savePreference() {
+    let eventType =
+        document.getElementById("eventType").value;
+
+    localStorage.setItem("preferredEvent",
+                         eventType);
+
+    alert("Preference Saved");
+}
+
+function loadPreference() {
+    let saved =
+        localStorage.getItem("preferredEvent");
+
+    if(saved) {
+        document.getElementById("eventType").value =
+            saved;
+    }
+}
+
+function clearPreferences() {
+    localStorage.clear();
+    sessionStorage.clear();
+
+    alert("Preferences Cleared");
+}
+
+window.onload = loadPreference;
+
+</script>
+
+</head>
+<body>
+
+<h2>Select Preferred Event</h2>
+
+<select id="eventType">
+    <option>Music</option>
+    <option>Sports</option>
+    <option>Food</option>
+    <option>Art</option>
+</select>
+
+<br><br>
+
+<button onclick="savePreference()">
+    Save Preference
+</button>
+
+<button onclick="clearPreferences()">
+    Clear Preferences
+</button>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Validation</title>
+</head>
+<body>
+
+<ul id="events"></ul>
+
+<script>
+    const events = [
+        {name:"Music Fest", seats:20},
+        {name:"Dance Show", seats:0},
+        {name:"Food Fair", seats:10}
+    ];
+
+    const ul = document.getElementById("events");
+
+    events.forEach(event => {
+        if(event.seats > 0){
+            let li = document.createElement("li");
+            li.textContent = event.name;
+            ul.appendChild(li);
+        }
+    });
+
+    try{
+        let seats = 5;
+        if(seats <= 0){
+            throw "No seats available";
+        }
+        console.log("Registration Successful");
+    }
+    catch(error){
+        console.log(error);
+    }
+</script>
+
+</body>
+</html>
